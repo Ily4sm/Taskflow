@@ -1,0 +1,26 @@
+<h2>Mon panier</h2>
+
+<div *ngIf="cart$ | async as cart">
+
+  <p *ngIf="cart.length === 0">
+    Votre panier est vide.
+  </p>
+
+  <div *ngFor="let product of cart" class="cart-item">
+
+    <img [src]="product.image" [alt]="product.name">
+
+    <div>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.price }} MAD</p>
+    </div>
+
+    <button (click)="removeFromCart(product.id)">
+      Supprimer
+    </button>
+
+  </div>
+
+  <h3>Total : {{ cartTotal(cart) }} MAD</h3>
+
+</div>

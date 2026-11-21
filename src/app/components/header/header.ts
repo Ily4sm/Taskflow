@@ -17,5 +17,4 @@ export class Header {
     const date = new Date();
     return date.toLocaleDateString();
   }
-
 }

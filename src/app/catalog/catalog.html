@@ -1,0 +1,17 @@
+<h2>Product Catalog</h2>
+
+<div class="products">
+  <div class="product" *ngFor="let product of products">
+
+    <img [src]="product.image" [alt]="product.name">
+
+    <h3>{{ product.name }}</h3>
+
+    <p>{{ product.price }} MAD</p>
+
+    <button (click)="addToCart(product)">
+      Ajouter au panier
+    </button>
+
+  </div>
+</div>

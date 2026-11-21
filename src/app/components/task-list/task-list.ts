@@ -1,5 +1,10 @@
+import { Component, signal, computed } from '@angular/core';
 
-import { Component } from '@angular/core';
+interface Task {
+  id: number;
+  title: string;
+  completed: boolean;
+}
 
 @Component({
   selector: 'app-task-list',
@@ -10,13 +15,19 @@ import { Component } from '@angular/core';
 })
 export class TaskList {
 
-  tasks = [
-    { id: 1, title: 'task 1' },
-    { id: 2, title: 'task 2' },
-    { id: 3, title: 'task 3' }
-  ];
+  tasks = signal<Task[]>([]);
 
-  clearTasks() {
-    this.tasks = [];
+  count = computed(() => this.tasks().length);
+
+  add(task: Task) {
+    this.tasks.update(items => [...items, task]);
+  }
+
+  clearTasks(){
+    this.clear();
+  }
+
+  clear() {
+    this.tasks.set([]);
   }
 }
