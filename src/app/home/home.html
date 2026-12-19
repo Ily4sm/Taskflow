@@ -1,1 +1,19 @@
-<p>home works!</p>
+<h2>Contact</h2>
+
+<form (ngSubmit)="submit()">
+  <label>
+    Nom
+    <input type="text" name="name" [(ngModel)]="name" placeholder="Votre nom" required />
+  </label>
+
+  <label>
+    Email
+    <input type="email" name="email" [(ngModel)]="email" placeholder="votre@email.com" required />
+  </label>
+
+  <button type="submit">Envoyer</button>
+</form>
+
+@if (submitted()) {
+  <p class="confirmation">Merci {{ name }} ! Nous vous répondrons à {{ email }}.</p>
+}
