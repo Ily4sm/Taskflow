@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CartService, Product } from '../services/cart';
+import { CartService, Product } from '../../services/cart';
 
 @Component({
   selector: 'app-catalog',
