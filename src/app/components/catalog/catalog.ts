@@ -1,40 +1,44 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
 import { CartService, Product } from '../../services/cart.service';
+import { ProductApiService } from '../../services/product-api.service';
 
 @Component({
   selector: 'app-catalog',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './catalog.html',
-  styleUrl: './catalog.scss'
+  styleUrl: './catalog.scss',
 })
-export class CatalogComponent {
+export class CatalogComponent implements OnInit {
+  products: Product[] = [];
+  loading = true;
+  error = '';
 
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    private productApi: ProductApiService
+  ) {}
 
-  products: Product[] = [
-    {
-      id: 1,
-      name: 'Laptop HP',
-      price: 7500,
-      image: 'https://placehold.co/200x150'
-    },
-    {
-      id: 2,
-      name: 'iPhone 15',
-      price: 9000,
-      image: 'https://placehold.co/200x150'
-    },
-    {
-      id: 3,
-      name: 'Samsung Galaxy',
-      price: 6500,
-      image: 'https://placehold.co/200x150'
-    }
-  ];
+  ngOnInit(): void {
+    this.productApi.getProducts().subscribe({
+      next: (products) => {
+        this.products = products;
+        this.loading = false;
+      },
+      error: () => {
+        this.error = 'Impossible de charger les produits.';
+        this.loading = false;
+      },
+    });
+  }
 
-  addToCart(product: Product) {
+  addToCart(product: Product): void {
     this.cartService.addToCart(product);
+  }
+
+  trackById(_: number, product: Product): number {
+    return product.id;
   }
 }

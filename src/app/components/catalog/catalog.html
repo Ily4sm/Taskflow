@@ -1,17 +1,13 @@
 <h2>Product Catalog</h2>
 
-<div class="products">
-  <div class="product" *ngFor="let product of products">
+<p *ngIf="loading">Chargement des produits...</p>
+<p *ngIf="error">{{ error }}</p>
 
-    <img [src]="product.image" [alt]="product.name">
-
+<div class="products" *ngIf="!loading && !error">
+  <div class="product" *ngFor="let product of products; trackBy: trackById">
+    <img [src]="product.image" [alt]="product.name" />
     <h3>{{ product.name }}</h3>
-
     <p>{{ product.price }} MAD</p>
-
-    <button (click)="addToCart(product)">
-      Ajouter au panier
-    </button>
-
+    <button (click)="addToCart(product)">Ajouter au panier</button>
   </div>
 </div>
